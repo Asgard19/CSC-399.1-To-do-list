@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List | CSC 399</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0; padding:20px; }
+    .app { max-width:420px; margin:auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 10px 20px rgba(0,0,0,.08); }
+    h1 { text-align:center; margin-bottom:10px; }
+    p { text-align:center; color:#555; font-size:14px; }
+    .input { display:flex; gap:8px; margin-top:15px; }
+    input { flex:1; padding:10px; border-radius:8px; border:1px solid #ccc; }
+    button { padding:10px 14px; border:none; border-radius:8px; cursor:pointer; }
+    .add { background:#0d6efd; color:#fff; }
+    ul { list-style:none; padding:0; margin-top:15px; }
+    li { display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:8px; background:#f1f3f5; margin-bottom:8px; }
+    .del { background:#dc3545; color:#fff; }
+    footer { text-align:center; font-size:12px; color:#777; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>My To-Do List</h1>
+    <p>UPH-CSC 399.1 • Collaborative Systems & GitHub</p>
+
+    <div class="input">
+      <input id="taskInput" type="text" placeholder="Enter a task" />
+      <button class="add" onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <footer>Created using mobile • GitHub project</footer>
+  </div>
+
+  <script>
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.innerHTML = `<span>${text}</span> <button class="del" onclick="this.parentElement.remove()">Delete</button>`;
+
+      document.getElementById('taskList').appendChild(li);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
